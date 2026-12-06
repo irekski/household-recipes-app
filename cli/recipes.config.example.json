@@ -1,0 +1,1 @@
+{ "baseUrl": "http://127.0.0.1:8788", "_note": "LOCAL DEV. Change to https://your-worker.your-subdomain.workers.dev after you deploy." }

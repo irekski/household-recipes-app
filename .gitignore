@@ -1,0 +1,27 @@
+# Dependencies and local Wrangler state (local D1 copies live in .wrangler/)
+node_modules/
+.wrangler/
+# Local secrets: never commit
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+*.secret
+*.pem
+# Build output (made by `npm run build`)
+src/generated/
+# Screenshots and images from the shot scripts
+*.png
+*.jpg
+screenshots/
+# D1 dumps and backups (migrations are the only SQL that belongs here)
+*.sql
+!migrations/*.sql
+*.sqlite
+*.sqlite3
+*.tgz
+backup*/
+
+# Generated screenshots and icons are committed on purpose
+!docs/*.png
+!src/ui/icons/*.png

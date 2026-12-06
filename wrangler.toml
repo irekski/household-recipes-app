@@ -1,0 +1,18 @@
+# Generic config. Replace the D1 id after `npx wrangler d1 create recipes` (see README).
+name = "household-recipes-app"
+main = "src/worker.js"
+compatibility_date = "2026-04-01"
+workers_dev = true
+
+[build]
+command = "node build.mjs"
+watch_dir = "src/ui"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "recipes"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# Secrets (set with `npx wrangler secret put <NAME>`, never in this file): RECIPES_PASSWORD, BOT_TOKEN.
+# Local-only values live in .dev.vars (git-ignored).

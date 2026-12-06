@@ -1,0 +1,162 @@
+#!/usr/bin/env node
+// Command-line access to the owner's recipe book + grocery list for bots (Helper). Same style as the `budget` CLI.
+// Token file: RECIPES_SECRET_FILE or ~/.config/household-recipes/token (a line BOT_TOKEN=...).
+// Base URL: RECIPES_URL, or recipes.config.json next to this script ({"baseUrl": "..."}).
+const fs = require("fs"), path = require("path");
+const CONFIG = process.env.RECIPES_CONFIG || path.join(__dirname, "recipes.config.json");
+const SECRET = process.env.RECIPES_SECRET_FILE || path.join(require("os").homedir(), ".config", "household-recipes", "token");
+
+const HELP = `Usage: recipes <command> [options] --bot "<your bot name>"      (or set RECIPES_BOT)
+
+Recipes:
+  recipes list [--tag fish] [--q vinegar] [--json]        Recipe ids, names, tags
+  recipes get <id> [--servings 6] [--json]                One recipe (scaled if --servings)
+  recipes import <file.json> [--dry-run] [--force-restore] [--overwrite-edits]
+      File: a JSON array, or {"recipes": [...]} (other top-level keys like "meta" are ignored).
+      Each: {id, name, region, description, servings, time_min, ingredients:[{item,qty,unit}], steps:[],
+             tags:[], source_url, serving_tip, local_notes}. Upserts by id. All-or-nothing on errors.
+      By default it creates new ids, updates untouched imported ones, and SKIPS recipes Alex deleted
+      (skipped_deleted) or edited (skipped_edited). --force-restore / --overwrite-edits only when Alex asks.
+
+Grocery list:
+  grocery list [--store "Harvest Co"] [--run big|weekly] [--all] [--json]
+      Open items grouped by store then aisle, with each item's id, target price and best current deal.
+      --all includes checked items. --json gives the full data (findings included).
+  grocery add "<name>" [--qty 2] [--unit kg] [--store Bulk Depot] [--aisle Meat] [--run big|weekly] [--target 12.99] [--note ...]
+  grocery from-recipe <recipeId> [--pick 0,1,4] [--store "Harvest Co"] [--run big]   (names only; skips what's already on the list)
+  grocery update <itemId> [--qty ..] [--unit ..] [--store ..] [--aisle ..] [--run ..] [--target ..|none] [--note ..]
+  grocery check <itemId>   |   grocery uncheck <itemId>   |   grocery remove <itemId>
+  grocery deal <itemId> --store "Harvest Co" --price 3.99 [--location "Ashmead (North)"] [--regular 5.49]
+               [--start YYYY-MM-DD] [--end YYYY-MM-DD] [--url https://...] [--note "per lb"]
+  grocery deals <itemId> [--json]                         Findings for one item (best marked)
+  grocery deal-delete <findingId>
+
+Stores: Bulk Depot, Harvest Co, Green Basket, Corner Mart, Valley Foods, MegaMart, Other. Prices are CAD. Dates are YYYY-MM-DD.`;
+
+function die(msg, code = 1) { process.stderr.write(msg + "\n"); process.exit(code); }
+function parse(argv) {
+  const pos = [], opt = {};
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a.startsWith("--")) { const k = a.slice(2), n = argv[i + 1]; if (n === undefined || n.startsWith("--")) opt[k] = true; else { opt[k] = n; i++; } }
+    else pos.push(a);
+  }
+  return { pos, opt };
+}
+function config() {
+  let base = process.env.RECIPES_URL;
+  if (!base) { try { base = JSON.parse(fs.readFileSync(CONFIG, "utf8")).baseUrl; } catch { die("Can't read " + CONFIG + " (or set RECIPES_URL)"); } }
+  let token;
+  try { token = (fs.readFileSync(SECRET, "utf8").match(/^BOT_TOKEN=(.+)$/m) || [])[1]; } catch { die("Can't read the token file " + SECRET); }
+  if (!token) die("No BOT_TOKEN in " + SECRET);
+  return { base: base.replace(/\/+$/, ""), token: token.trim() };
+}
+let BOT = "";
+async function call(method, p, body) {
+  const { base, token } = config();
+  const r = await fetch(base + p, { method, headers: { Authorization: "Bearer " + token, "X-Bot-Name": BOT, "Content-Type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) die(`Error ${r.status}: ${j.error || r.statusText}`);
+  return j;
+}
+const money = (n) => (n === null || n === undefined ? "" : "$" + Number(n).toFixed(2));
+const amt = (i) => [i.qty ?? "", i.unit].filter((x) => x !== "" && x !== null).join(" ");
+const enc = encodeURIComponent;
+
+(async () => {
+  const [cmd, sub, ...rest] = process.argv.slice(2);
+  if (!cmd || cmd === "--help" || cmd === "-h" || cmd === "help") { console.log(HELP); return; }
+  const { pos, opt } = parse([sub, ...rest].filter((x) => x !== undefined));
+  BOT = (opt.bot && opt.bot !== true ? opt.bot : process.env.RECIPES_BOT || "").trim();
+  if (!BOT) die('Say who you are: --bot "Helper" (or set RECIPES_BOT)');
+  const [action, ...args] = pos;
+
+  if (cmd === "recipes") {
+    if (action === "list") {
+      const qs = new URLSearchParams(); if (opt.tag) qs.set("tag", opt.tag); if (opt.q) qs.set("q", opt.q);
+      const j = await call("GET", "/api/recipes?" + qs);
+      if (opt.json) return console.log(JSON.stringify(j.recipes, null, 1));
+      for (const r of j.recipes) console.log(`${r.id.padEnd(24)} ${r.name}${r.time_min ? ` (${r.time_min} min)` : ""}  [${r.tags.join(", ")}]`);
+      return console.log(`${j.recipes.length} of ${j.total} recipe(s)${j.deleted_count ? `, ${j.deleted_count} in Recently deleted` : ""}`);
+    }
+    if (action === "get") {
+      if (!args[0]) die("recipes get <id>");
+      const j = await call("GET", `/api/recipes/${enc(args[0])}${opt.servings ? "?servings=" + enc(opt.servings) : ""}`);
+      const r = j.recipe;
+      if (opt.json) return console.log(JSON.stringify(r, null, 1));
+      console.log(`${r.name}  (${r.id})\n${r.servings_note || (r.servings ? r.servings + " servings" : "")}${r.scaled_to ? ` -> scaled to ${r.scaled_to}` : ""}${r.time_min ? `, ${r.time_min} min` : ""}\n`);
+      r.ingredients.forEach((i, n) => console.log(`  [${n}] ${amt(i).padEnd(14)} ${i.item}`));
+      console.log(""); r.steps.forEach((s, n) => console.log(`  ${n + 1}. ${s}`));
+      if (r.local_notes) console.log(`\nShopping tips: ${r.local_notes}`);
+      return;
+    }
+    if (action === "import") {
+      if (!args[0]) die("recipes import <file.json>");
+      let body; try { body = JSON.parse(fs.readFileSync(args[0], "utf8")); } catch (e) { die("Can't read JSON from " + args[0] + ": " + e.message); }
+      const qs = new URLSearchParams({ dry_run: opt["dry-run"] ? "1" : "0", force_restore: opt["force-restore"] ? "1" : "0", overwrite_edits: opt["overwrite-edits"] ? "1" : "0" });
+      const j = await call("POST", "/api/recipes/import?" + qs, body);
+      console.log((j.dry_run ? "DRY RUN (nothing saved): " : "") + j.summary);
+      for (const k of ["created", "updated", "restored", "overwritten", "skipped_deleted", "skipped_edited"]) if (j[k].length) console.log(`  ${k}: ${j[k].join(", ")}`);
+      j.warnings.forEach((w) => console.log("  warning: " + w));
+      return;
+    }
+    die("Unknown: recipes " + (action || "") + "\n\n" + HELP);
+  }
+
+  if (cmd === "grocery") {
+    if (action === "list") {
+      const g = await call("GET", "/api/grocery");
+      let items = g.items.filter((i) => (opt.all || !i.checked) && (!opt.store || i.store.toLowerCase() === String(opt.store).toLowerCase()) && (!opt.run || i.run === opt.run));
+      if (opt.json) return console.log(JSON.stringify({ today: g.today, items }, null, 1));
+      for (const s of g.stores) {
+        const list = items.filter((i) => i.store === s); if (!list.length) continue;
+        console.log(`\n${s}`);
+        for (const a of [...new Set(list.map((i) => i.aisle || "Other"))]) {
+          console.log(`  ${a}`);
+          for (const i of list.filter((x) => (x.aisle || "Other") === a)) {
+            const best = i.best ? `  best ${money(i.best.price)} @ ${i.best.store}${i.best.beats_target === true ? " (under target)" : ""}` : "";
+            console.log(`    ${i.checked ? "[x]" : "[ ]"} ${i.id}  ${[amt(i), i.name].filter(Boolean).join(" ")}${i.run === "big" ? "  (big run)" : ""}${i.target_price !== null ? `  target ${money(i.target_price)}` : ""}${best}`);
+          }
+        }
+      }
+      return console.log(`\n${items.length} item(s)`);
+    }
+    if (action === "add") {
+      const name = args.join(" "); if (!name) die('grocery add "<name>" [--qty ..]');
+      const j = await call("POST", "/api/grocery", { name, qty: opt.qty, unit: opt.unit, store: opt.store, aisle: opt.aisle, run: opt.run, target_price: opt.target, note: opt.note });
+      return console.log(`Added ${j.item.id}  ${[amt(j.item), j.item.name].filter(Boolean).join(" ")} (${j.item.store}${j.item.aisle ? " / " + j.item.aisle : ""})`);
+    }
+    if (action === "from-recipe") {
+      if (!args[0]) die("grocery from-recipe <recipeId>");
+      const j = await call("POST", "/api/grocery/from-recipe", { recipe_id: args[0], pick: opt.pick ? String(opt.pick).split(",").map(Number) : undefined, store: opt.store, run: opt.run });
+      console.log(j.summary);
+      if (j.skipped_items.length) console.log("  skipped (already on list): " + j.skipped_items.map((i) => i.name).join(", "));
+      if (j.unchecked_items.length) console.log("  back on list (were checked off): " + j.unchecked_items.map((i) => i.name).join(", "));
+      return;
+    }
+    if (action === "update") {
+      if (!args[0]) die("grocery update <itemId> [--qty ..]");
+      const b = {};
+      for (const k of ["qty", "unit", "store", "aisle", "run", "note", "name"]) if (opt[k] !== undefined) b[k] = opt[k] === true ? "" : opt[k];
+      if (opt.target !== undefined) b.target_price = opt.target === "none" ? null : opt.target;
+      const j = await call("PATCH", "/api/grocery/" + enc(args[0]), b);
+      return console.log(`Updated ${j.item.id}`);
+    }
+    if (action === "check" || action === "uncheck") { await call("PATCH", "/api/grocery/" + enc(args[0] || ""), { checked: action === "check" }); return console.log(action === "check" ? "Checked" : "Unchecked"); }
+    if (action === "remove") { await call("DELETE", "/api/grocery/" + enc(args[0] || "")); return console.log("Removed"); }
+    if (action === "deal") {
+      if (!args[0]) die("grocery deal <itemId> --store .. --price ..");
+      const j = await call("POST", `/api/grocery/${enc(args[0])}/deals`, { store: opt.store, location: opt.location, price: opt.price, regular_price: opt.regular, sale_start: opt.start, sale_end: opt.end, url: opt.url, note: opt.note });
+      return console.log(`Added finding ${j.finding.id} (${j.finding.status})${j.best ? `; best now ${money(j.best.price)} @ ${j.best.store}${j.best.beats_target === true ? ", under target" : j.best.beats_target === false ? ", above target" : ""}` : ""}`);
+    }
+    if (action === "deals") {
+      const j = await call("GET", `/api/grocery/${enc(args[0] || "")}/deals`);
+      if (opt.json) return console.log(JSON.stringify(j, null, 1));
+      for (const d of j.findings) console.log(`${d.best ? "*" : " "} ${d.id}  ${money(d.price).padEnd(8)} ${d.store}${d.location ? " " + d.location : ""}  ${d.sale_start || "…"} to ${d.sale_end || "…"}  ${d.status}  by ${d.found_by}`);
+      return;
+    }
+    if (action === "deal-delete") { await call("DELETE", "/api/deals/" + enc(args[0] || "")); return console.log("Deleted finding"); }
+    die("Unknown: grocery " + (action || "") + "\n\n" + HELP);
+  }
+  die("Unknown command " + cmd + "\n\n" + HELP);
+})().catch((e) => die(e.message));

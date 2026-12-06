@@ -1,0 +1,700 @@
+{
+ "meta": {
+  "note": "Invented sample recipes for demos and tests."
+ },
+ "recipes": [
+  {
+   "id": "squash-coconut-stew",
+   "name": "Squash and Coconut Stew",
+   "region": "Demo kitchen",
+   "description": "A mellow stew of squash simmered in coconut milk with ginger and onion.",
+   "servings": 4,
+   "servings_note": "4 (with leftovers)",
+   "time_min": 35,
+   "ingredients": [
+    {
+     "item": "butternut squash, peeled and cut into chunks",
+     "qty": 500,
+     "unit": "g"
+    },
+    {
+     "item": "coconut milk",
+     "qty": 400,
+     "unit": "ml"
+    },
+    {
+     "item": "ginger, sliced",
+     "qty": 1,
+     "unit": "thumb"
+    },
+    {
+     "item": "red onion, sliced",
+     "qty": 1,
+     "unit": "small"
+    },
+    {
+     "item": "spring onions, chopped",
+     "qty": 2,
+     "unit": "stalks"
+    },
+    {
+     "item": "salt",
+     "qty": null,
+     "unit": "to taste"
+    }
+   ],
+   "steps": [
+    "Boil the squash in a little water until tender, about 10 minutes.",
+    "Add ginger and onion and cook until the liquid reduces.",
+    "Pour in the coconut milk, season, and bring to a gentle boil.",
+    "Mash a little of the squash to thicken, then stir in spring onions."
+   ],
+   "tags": [
+    "vegetable",
+    "coconut-milk",
+    "weeknight",
+    "quick"
+   ],
+   "source_url": "",
+   "serving_tip": "Mash the squash well if you prefer a smoother stew.",
+   "local_notes": "Harvest Co usually has squash at a good price."
+  },
+  {
+   "id": "leafy-greens-soup",
+   "name": "Leafy Greens Soup",
+   "region": "Demo kitchen",
+   "description": "A light soup of mixed greens, pumpkin and beans.",
+   "servings": "4",
+   "servings_note": "4, with leftovers",
+   "time_min": 30,
+   "ingredients": [
+    {
+     "item": "pumpkin, cubed",
+     "qty": 300,
+     "unit": "g"
+    },
+    {
+     "item": "spinach",
+     "qty": 200,
+     "unit": "g"
+    },
+    {
+     "item": "white beans, drained",
+     "qty": 1,
+     "unit": "can"
+    },
+    {
+     "item": "vegetable stock",
+     "qty": 1,
+     "unit": "L"
+    },
+    {
+     "item": "garlic",
+     "qty": 3,
+     "unit": "cloves"
+    }
+   ],
+   "steps": [
+    "Simmer pumpkin in stock for 10 minutes.",
+    "Add beans and garlic and simmer 5 more minutes.",
+    "Stir in the spinach until wilted and season."
+   ],
+   "tags": [
+    "vegetable",
+    "soup",
+    "weeknight",
+    "quick"
+   ],
+   "source_url": "",
+   "serving_tip": "",
+   "local_notes": "Green Basket for the freshest spinach."
+  },
+  {
+   "id": "lemon-fish-soup",
+   "name": "Lemon Fish Soup",
+   "region": "Demo kitchen",
+   "description": "A clear, tangy soup with white fish and tomatoes.",
+   "servings": 4,
+   "servings_note": "4 (with leftovers)",
+   "time_min": 25,
+   "ingredients": [
+    {
+     "item": "white fish fillets",
+     "qty": 400,
+     "unit": "g"
+    },
+    {
+     "item": "tomatoes, chopped",
+     "qty": 2,
+     "unit": "medium"
+    },
+    {
+     "item": "lemon, juiced",
+     "qty": 1,
+     "unit": ""
+    },
+    {
+     "item": "onion, sliced",
+     "qty": 1,
+     "unit": ""
+    },
+    {
+     "item": "water or stock",
+     "qty": 800,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    "Simmer onion and tomatoes in the stock for 8 minutes.",
+    "Add the fish and cook gently for 5 minutes.",
+    "Finish with lemon juice and salt."
+   ],
+   "tags": [
+    "fish",
+    "soup",
+    "weeknight"
+   ],
+   "source_url": "",
+   "serving_tip": "Check carefully for bones.",
+   "local_notes": "Fresh fish is best bought on market day."
+  },
+  {
+   "id": "braised-pork",
+   "name": "Sweet Braised Pork",
+   "region": "Demo kitchen",
+   "description": "Pork belly braised slowly in soy, vinegar and brown sugar until tender.",
+   "servings": "4",
+   "servings_note": "4, with leftovers",
+   "time_min": 120,
+   "ingredients": [
+    {
+     "item": "pork belly, cubed",
+     "qty": 1000,
+     "unit": "g"
+    },
+    {
+     "item": "soy sauce",
+     "qty": 120,
+     "unit": "ml"
+    },
+    {
+     "item": "vinegar",
+     "qty": 60,
+     "unit": "ml"
+    },
+    {
+     "item": "brown sugar",
+     "qty": 3,
+     "unit": "tbsp"
+    },
+    {
+     "item": "garlic",
+     "qty": 5,
+     "unit": "cloves"
+    },
+    {
+     "item": "bay leaves",
+     "qty": 2,
+     "unit": ""
+    }
+   ],
+   "steps": [
+    "Brown the pork in a heavy pot.",
+    "Add garlic, soy sauce, vinegar, sugar, bay leaves and water to cover.",
+    "Simmer covered for about 90 minutes until tender, then reduce the sauce."
+   ],
+   "tags": [
+    "pork",
+    "braise",
+    "weekend"
+   ],
+   "source_url": "",
+   "serving_tip": "Skim the fat for a lighter dish.",
+   "local_notes": "Bulk Depot sells pork belly in big packs."
+  },
+  {
+   "id": "tomato-rice-stew",
+   "name": "Tomato Rice Stew",
+   "region": "Demo kitchen",
+   "description": "A one-pot stew of rice, tomatoes and sausage.",
+   "servings": "4",
+   "servings_note": "4, with leftovers",
+   "time_min": 40,
+   "ingredients": [
+    {
+     "item": "long grain rice",
+     "qty": 300,
+     "unit": "g"
+    },
+    {
+     "item": "canned tomatoes",
+     "qty": 1,
+     "unit": "can"
+    },
+    {
+     "item": "smoked sausage, sliced",
+     "qty": 200,
+     "unit": "g"
+    },
+    {
+     "item": "onion, diced",
+     "qty": 1,
+     "unit": ""
+    },
+    {
+     "item": "paprika",
+     "qty": 1,
+     "unit": "tsp"
+    }
+   ],
+   "steps": [
+    "Fry sausage and onion for 5 minutes.",
+    "Add rice, tomatoes, paprika and 500 ml water.",
+    "Cover and simmer for 20 minutes."
+   ],
+   "tags": [
+    "rice",
+    "one-pot",
+    "weeknight",
+    "quick"
+   ],
+   "source_url": "",
+   "serving_tip": "",
+   "local_notes": "Corner Mart stocks canned tomatoes."
+  },
+  {
+   "id": "crispy-veggie-rolls",
+   "name": "Crispy Veggie Rolls",
+   "region": "Demo kitchen",
+   "description": "Rolled wrappers filled with cabbage, carrot and tofu, then fried.",
+   "servings": "4",
+   "servings_note": "4 (about 16 rolls)",
+   "time_min": 45,
+   "ingredients": [
+    {
+     "item": "spring roll wrappers",
+     "qty": 16,
+     "unit": ""
+    },
+    {
+     "item": "cabbage, shredded",
+     "qty": 200,
+     "unit": "g"
+    },
+    {
+     "item": "carrot, grated",
+     "qty": 2,
+     "unit": ""
+    },
+    {
+     "item": "firm tofu, crumbled",
+     "qty": 200,
+     "unit": "g"
+    },
+    {
+     "item": "oil for frying",
+     "qty": null,
+     "unit": "as needed"
+    }
+   ],
+   "steps": [
+    "Stir-fry the vegetables and tofu briefly, then cool.",
+    "Roll into wrappers and seal the edges with water.",
+    "Fry until golden and drain."
+   ],
+   "tags": [
+    "vegetable",
+    "snack",
+    "party"
+   ],
+   "source_url": "",
+   "serving_tip": "",
+   "local_notes": "Valley Foods carries the wrappers."
+  },
+  {
+   "id": "citrus-fish-salad",
+   "name": "Citrus Fish Salad",
+   "region": "Demo kitchen",
+   "description": "Raw-style fish salad cured in citrus juice with cucumber and onion.",
+   "servings": "4",
+   "servings_note": "4 as a starter",
+   "time_min": 20,
+   "ingredients": [
+    {
+     "item": "very fresh white fish, cubed",
+     "qty": 400,
+     "unit": "g"
+    },
+    {
+     "item": "lime juice",
+     "qty": 100,
+     "unit": "ml"
+    },
+    {
+     "item": "cucumber, diced",
+     "qty": 1,
+     "unit": ""
+    },
+    {
+     "item": "red onion, diced",
+     "qty": 1,
+     "unit": "small"
+    },
+    {
+     "item": "ginger, minced",
+     "qty": 1,
+     "unit": "thumb"
+    }
+   ],
+   "steps": [
+    "Toss the fish with lime juice and let it sit for 10 minutes.",
+    "Add cucumber, onion and ginger.",
+    "Season and serve cold."
+   ],
+   "tags": [
+    "fish",
+    "salad",
+    "no-cook"
+   ],
+   "source_url": "",
+   "serving_tip": "",
+   "local_notes": "Ask the fishmonger for sashimi-grade fish."
+  },
+  {
+   "id": "grilled-fish-and-pork",
+   "name": "Grilled Fish and Pork Plate",
+   "region": "Demo kitchen",
+   "description": "Grilled pork and fish tossed in a tangy dressing.",
+   "servings": "4",
+   "servings_note": "4",
+   "time_min": 40,
+   "ingredients": [
+    {
+     "item": "pork belly slices",
+     "qty": 300,
+     "unit": "g"
+    },
+    {
+     "item": "fish fillet",
+     "qty": 300,
+     "unit": "g"
+    },
+    {
+     "item": "vinegar",
+     "qty": 60,
+     "unit": "ml"
+    },
+    {
+     "item": "cucumber, sliced",
+     "qty": 1,
+     "unit": ""
+    },
+    {
+     "item": "chili, sliced",
+     "qty": 1,
+     "unit": ""
+    }
+   ],
+   "steps": [
+    "Grill the pork until crisp and the fish until just cooked.",
+    "Chop both and toss with vinegar, cucumber and chili."
+   ],
+   "tags": [
+    "pork",
+    "fish",
+    "grill"
+   ],
+   "source_url": "",
+   "serving_tip": "",
+   "local_notes": "Bulk Depot for the pork, Harvest Co for the fish."
+  },
+  {
+   "id": "slow-beef-stew",
+   "name": "Slow Beef Stew",
+   "region": "Demo kitchen",
+   "description": "Beef shank simmered until tender with potatoes and carrots.",
+   "servings": "6",
+   "servings_note": "6, with leftovers",
+   "time_min": 180,
+   "ingredients": [
+    {
+     "item": "beef shank, cubed",
+     "qty": 1000,
+     "unit": "g"
+    },
+    {
+     "item": "potatoes, chunked",
+     "qty": 3,
+     "unit": ""
+    },
+    {
+     "item": "carrots, sliced",
+     "qty": 3,
+     "unit": ""
+    },
+    {
+     "item": "beef stock",
+     "qty": 1.5,
+     "unit": "L"
+    },
+    {
+     "item": "tomato paste",
+     "qty": 2,
+     "unit": "tbsp"
+    }
+   ],
+   "steps": [
+    "Brown the beef, then add stock and tomato paste.",
+    "Simmer for 2 hours.",
+    "Add potatoes and carrots and cook 30 minutes more."
+   ],
+   "tags": [
+    "beef",
+    "stew",
+    "weekend"
+   ],
+   "source_url": "",
+   "serving_tip": "",
+   "local_notes": "MegaMart has beef shank on promotion most weeks."
+  },
+  {
+   "id": "chicken-noodle-bowl",
+   "name": "Chicken Noodle Bowl",
+   "region": "Demo kitchen",
+   "description": "Rice noodles in a ginger chicken broth.",
+   "servings": 4,
+   "servings_note": "4 (with leftovers)",
+   "time_min": 35,
+   "ingredients": [
+    {
+     "item": "chicken thighs",
+     "qty": 400,
+     "unit": "g"
+    },
+    {
+     "item": "rice noodles",
+     "qty": 200,
+     "unit": "g"
+    },
+    {
+     "item": "ginger, sliced",
+     "qty": 1,
+     "unit": "thumb"
+    },
+    {
+     "item": "chicken stock",
+     "qty": 1,
+     "unit": "L"
+    },
+    {
+     "item": "bok choy",
+     "qty": 2,
+     "unit": "heads"
+    }
+   ],
+   "steps": [
+    "Simmer the chicken in stock with ginger for 20 minutes, then shred.",
+    "Cook noodles separately.",
+    "Assemble bowls with greens and hot broth."
+   ],
+   "tags": [
+    "chicken",
+    "noodles",
+    "weeknight",
+    "quick"
+   ],
+   "source_url": "",
+   "serving_tip": "Cut the noodles shorter if you like.",
+   "local_notes": ""
+  },
+  {
+   "id": "fried-noodles",
+   "name": "Vegetable Fried Noodles",
+   "region": "Demo kitchen",
+   "description": "Wheat noodles stir-fried with cabbage, carrot and egg.",
+   "servings": "4",
+   "servings_note": "4",
+   "time_min": 25,
+   "ingredients": [
+    {
+     "item": "wheat noodles",
+     "qty": 300,
+     "unit": "g"
+    },
+    {
+     "item": "cabbage, sliced",
+     "qty": 200,
+     "unit": "g"
+    },
+    {
+     "item": "carrot, julienned",
+     "qty": 1,
+     "unit": ""
+    },
+    {
+     "item": "eggs",
+     "qty": 2,
+     "unit": ""
+    },
+    {
+     "item": "soy sauce",
+     "qty": 3,
+     "unit": "tbsp"
+    }
+   ],
+   "steps": [
+    "Cook the noodles and drain.",
+    "Stir-fry vegetables, push aside and scramble the eggs.",
+    "Toss everything with soy sauce."
+   ],
+   "tags": [
+    "noodles",
+    "vegetable",
+    "weeknight",
+    "quick"
+   ],
+   "source_url": "",
+   "serving_tip": "",
+   "local_notes": "Harvest Co has fresh noodles."
+  },
+  {
+   "id": "sticky-rice-packets",
+   "name": "Sticky Rice Packets",
+   "region": "Demo kitchen",
+   "description": "Rice steamed in banana-leaf style packets.",
+   "servings": "about 6 packets",
+   "servings_note": "about 6 packets",
+   "time_min": 60,
+   "ingredients": [
+    {
+     "item": "glutinous rice",
+     "qty": 400,
+     "unit": "g"
+    },
+    {
+     "item": "coconut milk",
+     "qty": 250,
+     "unit": "ml"
+    },
+    {
+     "item": "sugar",
+     "qty": 2,
+     "unit": "tbsp"
+    },
+    {
+     "item": "banana leaves or foil",
+     "qty": 6,
+     "unit": "pieces"
+    }
+   ],
+   "steps": [
+    "Soak the rice for an hour and drain.",
+    "Mix with coconut milk and sugar.",
+    "Wrap in leaves or foil and steam for 40 minutes."
+   ],
+   "tags": [
+    "rice",
+    "snack",
+    "make-ahead"
+   ],
+   "source_url": "",
+   "serving_tip": "",
+   "local_notes": "Valley Foods stocks banana leaves in the freezer aisle."
+  },
+  {
+   "id": "herbed-chicken-pot",
+   "name": "Herbed Chicken Pot",
+   "region": "Demo kitchen",
+   "description": "Chicken and root vegetables simmered with herbs in one pot.",
+   "servings": "4",
+   "servings_note": "4, with leftovers",
+   "time_min": 50,
+   "ingredients": [
+    {
+     "item": "whole chicken pieces",
+     "qty": 1000,
+     "unit": "g"
+    },
+    {
+     "item": "potatoes",
+     "qty": 4,
+     "unit": "medium"
+    },
+    {
+     "item": "carrots",
+     "qty": 3,
+     "unit": ""
+    },
+    {
+     "item": "thyme",
+     "qty": 4,
+     "unit": "sprigs"
+    },
+    {
+     "item": "chicken stock",
+     "qty": 500,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    "Brown the chicken.",
+    "Add vegetables, thyme and stock.",
+    "Cover and simmer for 35 minutes."
+   ],
+   "tags": [
+    "chicken",
+    "one-pot",
+    "weeknight",
+    "quick"
+   ],
+   "source_url": "",
+   "serving_tip": "",
+   "local_notes": "Corner Mart for herbs."
+  },
+  {
+   "id": "garlic-green-beans",
+   "name": "Garlic Green Beans",
+   "region": "Demo kitchen",
+   "description": "Quick blistered green beans with garlic.",
+   "servings": "4",
+   "servings_note": "4 as a side",
+   "time_min": 15,
+   "ingredients": [
+    {
+     "item": "green beans, trimmed",
+     "qty": 400,
+     "unit": "g"
+    },
+    {
+     "item": "garlic",
+     "qty": 3,
+     "unit": "cloves"
+    },
+    {
+     "item": "oil",
+     "qty": 1,
+     "unit": "tbsp"
+    },
+    {
+     "item": "salt",
+     "qty": null,
+     "unit": "to taste"
+    }
+   ],
+   "steps": [
+    "Heat the oil in a wide pan until hot.",
+    "Add beans and cook, tossing, for 5 minutes.",
+    "Add garlic for the last minute and season."
+   ],
+   "tags": [
+    "vegetable",
+    "side",
+    "weeknight",
+    "quick"
+   ],
+   "source_url": "",
+   "serving_tip": "",
+   "local_notes": "Green Basket for fresh beans."
+  }
+ ]
+}
